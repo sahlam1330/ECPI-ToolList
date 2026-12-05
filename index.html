@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <!--
+      CIS213 Unit 2, Guided Practice 3
+      Author: Sahr Lamin
+      Date:   11/20/2022
+   -->
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width,initial-scale=1.0">
+   <title>Tool List</title>
+   <link rel="stylesheet" href="styles.css" />
+   <script src="modernizr.custom.05819.js"></script>
+</head>
+
+<body>
+   <header>
+      <h1>
+         Tool List 
+      </h1>
+   </header>
+
+	<article>
+		<div id="results">
+			<ul>
+				<li id="item1"></li>
+				<li id="item2"></li>
+				<li id="item3"></li>
+				<li id="item4"></li>
+				<li id="item5"></li>
+			</ul>
+			<p id="resultsExpl"></p>
+		</div>
+		<form>
+			<fieldset>
+				<label for="toolBox" id="placelabel"> type the name of a
+					tool, then click submit: </label> <input type="text" id="toolBox" />
+			</fieldset>
+			<fieldset>
+				<button type="button" id="button">Submit</button>
+			</fieldset>
+		</form>
+	</article>
+   <script>
+		var i = 1;
+		var listItem = "";
+		
+		function processInput() {
+		/**** below code implements hands-on project 3-4, using an if statement	
+		if (i <= 5) {
+			//listItem ID
+			listItem = "item" + i;
+			
+			//set listItem to text in text box 
+			document.getElementById("toolBox").innerHTML = 
+				document.getElementById("toolBox").value;
+			//set textbox to empty text 
+			document.getElementById("toolBox").value = "";
+			
+			
+			//if i is 5, thank user
+			if (i == 5){
+				document.getElementById("resultsExpl").innerHTML = 
+					"Thanks for your suggestions.";
+			}
+			
+			i++;
+		
+		}
+		********/
+		
+		//implement the same functionality using a switch 
+		//this is hands-on project 3-5
+		switch(i){
+			case 5:
+				//listItem ID
+				listItem = "item" + i;
+				
+				//set listItem to text in text box
+				document.getElementById(listItem).innerHTML = 
+					document.getElementById("toolBox").value;
+				//set textbox to empty text
+				document.getElementById("toolBox").value = "";
+				document.getElementById("resultsExpl").innerHTML = 
+					"Thanks for your suggestions.";
+				break;
+			default:
+				//listItem ID
+				listItem = "item" + i;
+				
+				//set listItem to text in text box
+				document.getElementById(listItem).innerHTML =
+					document.getElementById("toolBox").value;
+				//set textbox to empty text
+				document.getElementById("toolBox").value = "";
+				i++;
+			}
+		}
+		
+		//add backward compatible event listener to Submit button - ensures 
+		//will work with older versions of IE
+		
+		var submitButton = document.getElementById("button");
+		if (submitButton.addEventListener){
+			submitButton.addEventListener("click", processInput, false);
+		}
+		else if (submitButton.attachEvent){
+			submitButton.attachEvent("onclick", processInput);
+		}
+			
+	</script>
+</body>
+</html>
